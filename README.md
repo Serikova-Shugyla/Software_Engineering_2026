@@ -5,6 +5,20 @@ The checker answers one question: *"Is this room free for this time interval?"* 
 
 ## Setup, run, test
 
+### Assignment #06
+
+The shared feature is the room availability check with fictional data.
+For the common cases use Auditorium A, a current time of 09:00 and a
+start and end time corresponding to the requested duration. Use Conference B
+for the blocked-room case. The Appsmith export is `My first application.json`.
+Its form accepts the start time, duration and blocked status directly.
+
+Install locked dependencies with `npm ci`, then run `npm test`,
+`npm run typecheck`, `npm run lint` and `npm run build`.
+Run `npm run dev` to open the local checker.
+The shared eight-case suite and input regressions are in
+`src/domain/assignment06.test.ts`.
+
 ```bash
 npm install          # once
 npm run dev          # http://localhost:5173
