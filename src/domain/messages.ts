@@ -17,8 +17,8 @@ export function pastMessage(nowMinutes: number): string {
   return `Start time must be after the current time (${minutesToLabel(nowMinutes)}).`;
 }
 
-export function tooLongMessage(): string {
-  return `Bookings may not exceed ${MAX_BOOKING_MINUTES} minutes.`;
+export function tooLongMessage(requestedMinutes: number): string {
+  return `Requested ${requestedMinutes} minutes — bookings may not exceed ${MAX_BOOKING_MINUTES} minutes. Please choose an earlier end time.`;
 }
 
 export function blockedMessage(roomName: string): string {

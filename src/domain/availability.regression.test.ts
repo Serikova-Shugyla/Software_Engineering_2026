@@ -51,6 +51,35 @@ describe("Regression (Practice #09) - AC2: maximum 120 minutes", () => {
   });
 });
 
+describe("Regression (Practice #13) - AC2/AC6: duration feedback (#2)", () => {
+  it("121 minutes: rejected as too_long with a message showing the requested duration", () => {
+    const r = checkAvailability(840, 961, makeRoom(), makeBookings(), NOW);
+    expectRejected(r, "too_long");
+    expect(r.message).toBe(
+      "Requested 121 minutes — bookings may not exceed 120 minutes. Please choose an earlier end time."
+    );
+  });
+
+  it("120 minutes: still accepted (boundary unchanged)", () => {
+    expect(checkAvailability(840, 960, makeRoom(), makeBookings(), NOW).ok).toBe(true);
+  });
+
+  it("0 minutes: rejected as order, not too_long", () => {
+    expectRejected(checkAvailability(840, 840, makeRoom(), makeBookings(), NOW), "order");
+  });
+
+  it("adjacent interval (ends where a booking starts) is still available", () => {
+    expect(checkAvailability(540 + 1, 600, makeRoom(), makeBookings(), NOW).ok).toBe(true);
+  });
+
+  it("fixture bookings are not mutated by a rejected 121-minute check", () => {
+    const bookings = makeBookings();
+    const snapshot = JSON.parse(JSON.stringify(bookings));
+    checkAvailability(840, 961, makeRoom(), bookings, NOW);
+    expect(bookings).toEqual(snapshot);
+  });
+});
+
 describe("Regression (Practice #09) - AC3: blocked room", () => {
   it("blocked room is rejected even when the time slot is free", () => {
     // AC3: a blocked room can never be booked.

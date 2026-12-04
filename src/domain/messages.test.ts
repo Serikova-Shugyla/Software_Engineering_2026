@@ -15,7 +15,12 @@ describe("booking message wording", () => {
     expect(invalidTimeMessage()).toBe("Invalid time values.");
     expect(rangeMessage()).toBe("Time must be between 00:00 and 24:00.");
     expect(orderMessage()).toBe("Start time must be before end time.");
-    expect(tooLongMessage()).toBe("Bookings may not exceed 120 minutes.");
+  });
+
+  it("M1b: too-long message shows the requested duration, the limit and the fix (#1)", () => {
+    expect(tooLongMessage(121)).toBe(
+      "Requested 121 minutes — bookings may not exceed 120 minutes. Please choose an earlier end time."
+    );
   });
 
   it("M2: past-time message shows the current time label", () => {

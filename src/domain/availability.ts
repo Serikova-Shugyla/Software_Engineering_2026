@@ -44,7 +44,7 @@ export function checkAvailability(
 
   // AC2: max duration
   if (exceedsMaxDuration(start, end)) {
-    return { ok: false, message: tooLongMessage(), reason: "too_long" };
+    return { ok: false, message: tooLongMessage(end - start), reason: "too_long" };
   }
 
   // AC3 / F3: blocked room is never available
